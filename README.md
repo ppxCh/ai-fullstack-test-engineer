@@ -15,6 +15,7 @@ Use root [SKILL.md](SKILL.md). It is the router and global safety contract. Load
 - [Test data](test-data/README.md): synthetic run-scoped data, isolation, persistence assertions, safe cleanup.
 - [Failure triage](skills/failure-triage/SKILL.md): product/test/flaky/environment/dependency/tooling/inconclusive classification.
 - [Evidence contract](evidence/README.md) and [JSON schema](evidence/result.schema.json): structured, traceable test results and artifact handling.
+- [Visual/performance/CI guidance](skills/quality-extensions/visual-performance-ci/SKILL.md): optional extensions when the target project supports them.
 
 ## Skill quality and CI
 - [Evals](evals/README.md) and [cases](evals/cases.json) define initial P0/P1 agent-behavior regression scenarios, including clean-project false-positive controls.
