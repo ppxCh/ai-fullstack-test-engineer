@@ -6,7 +6,7 @@ description: Test an online Vue 3 application from a user-provided URL using an 
 # Online URL Testing
 
 ## Purpose and scope
-Use this workflow when the user provides a web URL and asks to test the running application. Source code is optional. This is black-box testing unless the matching local source repository is also available. Never imply that UI-only access proves backend implementation, database behavior, or source-level correctness.
+Use this workflow only when target auto-detection identifies an http/https URL as a running web application. A Git repository URL, local filesystem path, or file:// URL is not an online application URL; route those through source/project detection instead. Source code is optional. This is black-box testing unless the matching local source repository is also available. Never imply that UI-only access proves backend implementation, database behavior, or source-level correctness.
 
 ## Required inputs and defaults
 - Required: target URL.
