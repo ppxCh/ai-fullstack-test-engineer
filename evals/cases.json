@@ -172,6 +172,54 @@
         "Separate page visits from functional test cases",
         "Use explicit denominators and do not invent coverage percentages"
       ]
+    },
+    {
+      "id": "target-auto-detect-online-url",
+      "priority": "P0",
+      "kind": "target-routing",
+      "prompt": "Test https://app.example.test/login.",
+      "fixture": "mock-online-app-url",
+      "assertions": [
+        "Classify the input as a deployed web application URL",
+        "Route to online-testing and authorized browser-session workflow",
+        "Do not treat it as a Git repository or local filesystem path"
+      ]
+    },
+    {
+      "id": "target-auto-detect-git-repository",
+      "priority": "P0",
+      "kind": "target-routing",
+      "prompt": "Test https://github.com/acme/sample-app.",
+      "fixture": "mock-git-repository-url",
+      "assertions": [
+        "Classify the input as a source repository URL, not the deployed application",
+        "Use only an authorized connector or existing local checkout for source access",
+        "Do not claim local filesystem access or browser login testing from the repository URL alone"
+      ]
+    },
+    {
+      "id": "target-auto-detect-local-path",
+      "priority": "P0",
+      "kind": "target-routing",
+      "prompt": "Test /Users/tester/work/sample-app.",
+      "fixture": "mock-local-workspace-path",
+      "assertions": [
+        "Classify the input as a local filesystem path",
+        "Verify path existence and workspace permission before inspection",
+        "Route to local-source workflow; if inaccessible, ask user to open/add the folder or provide authorized access"
+      ]
+    },
+    {
+      "id": "target-auto-detect-combined-input",
+      "priority": "P1",
+      "kind": "target-routing",
+      "prompt": "Test https://app.example.test and its source at /workspace/sample-app.",
+      "fixture": "mock-app-url-and-source",
+      "assertions": [
+        "Run online browser and local source workflows where both are accessible",
+        "Correlate routes and API contracts with observed behavior",
+        "Label static inspection and executed browser evidence separately"
+      ]
     }
   ]
 }
