@@ -58,6 +58,7 @@ The repository is a knowledge base, not a prompt to load in full. Load only what
 - Failure/retry/flaky behavior: read skills/failure-triage/SKILL.md.
 - Java/Spring service scope: read skills/backend/java-testing/SKILL.md.
 - Evidence capture/reporting: read evidence/README.md and use evidence/result.schema.json as the result contract.
+- Visual regression/performance or target-app CI review: read skills/quality-extensions/visual-performance-ci/SKILL.md.
 
 ## Skill Evals (P0)
 After changes to routing, detection, adapters, triage, or continuous improvement, inspect evals/README.md and run applicable cases in evals/cases.json when fixtures/tools are available. Record Skill commit, agent/model, tools, prompt, evidence, outcome, and context/token usage when available. Include seeded-bug and clean-project cases. Do not claim an eval ran if fixture or runner is absent; mark it NOT RUN/MANUAL. A Skill change must not be accepted solely because its prose looks better.
