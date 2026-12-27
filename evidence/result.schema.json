@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QA test result evidence",
+  "type": "object",
+  "required": [
+    "run_id",
+    "test_id",
+    "environment",
+    "target",
+    "action",
+    "expected",
+    "actual",
+    "outcome",
+    "evidence"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "test_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "environment": {
+      "type": "string",
+      "enum": [
+        "local",
+        "test",
+        "staging",
+        "production-readonly",
+        "unknown"
+      ]
+    },
+    "target": {
+      "type": "string",
+      "minLength": 1
+    },
+    "action": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expected": {
+      "type": "string"
+    },
+    "actual": {
+      "type": "string"
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "PASS",
+        "FAIL",
+        "BLOCKED",
+        "SKIPPED",
+        "NOT_RUN"
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "reference"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "reference": {
+            "type": "string"
+          },
+          "redacted_summary": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "duration_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "exit_code": {
+      "type": "integer"
+    },
+    "http_status": {
+      "type": "integer",
+      "minimum": 100,
+      "maximum": 599
+    },
+    "failure_category": {
+      "type": "string",
+      "enum": [
+        "PRODUCT_DEFECT",
+        "TEST_DEFECT",
+        "FLAKY",
+        "ENVIRONMENT",
+        "DEPENDENCY",
+        "TOOLING",
+        "INCONCLUSIVE"
+      ]
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "P0",
+        "P1",
+        "P2",
+        "P3"
+      ]
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "skill_commit": {
+      "type": "string"
+    },
+    "agent_model": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
