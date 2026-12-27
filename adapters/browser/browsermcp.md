@@ -39,6 +39,13 @@ When the user explicitly asks to use their already-logged-in local Chrome:
 - Handle new tabs, frames, downloads, and dialogs only when the connected tool exposes explicit actions. Record unsupported cases as blocked.
 - Page evaluation, if available, must be limited to the documented purpose and must not extract credentials, tokens, browser storage, or unrelated personal data.
 
+## Background-tab throttling
+Chrome slows timers in hidden tabs (to about once per minute after several minutes) and pauses animation frames. Debounced requests arrive late, scripts time out, and transition-driven UI such as toasts and validation messages may be missing or stuck.
+- Check `document.visibilityState` before timing-sensitive or visual assertions, and again after an unexpected result. A separate window can still be hidden when covered.
+- If hidden, use the tool's documented tab-switch action on the agent-owned tab. Do not repeatedly take focus from a user who is working in the same window.
+- Keep each page script short. After a script timeout, read the page state and request log first: the script may have completed, so never blindly repeat it.
+- Do not report a missing or stuck toast, animation, or validation message seen only while hidden. Confirm it while visible or through DOM state and requests; otherwise mark it INCONCLUSIVE.
+
 ## Vue 3 workflow
 1. Map routes from source and navigate to each critical route directly as well as through UI navigation.
 2. Test loading, empty, success, validation, permission-denied, server-error, and network-failure states where safely reproducible.

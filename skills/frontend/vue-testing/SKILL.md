@@ -28,6 +28,8 @@ Use only when corresponding scripts/dependencies exist:
 - npm run lint
 - npm run build
 
+Before triaging mass unit-test failures, check the Node version. Recent Node releases (observed on 25.x) expose a built-in `localStorage` that can conflict with jsdom/happy-dom. If failures mention `localStorage`, rerun once with `NODE_OPTIONS=--no-experimental-webstorage`; classify the difference as ENVIRONMENT and triage only the remaining failures.
+
 For browser automation, discover the connected browser MCP actions and inspect the actual running app. Never assume BrowserMCP is connected merely because the user mentioned it in another context.
 
 ## Evidence

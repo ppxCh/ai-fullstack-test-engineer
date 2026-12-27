@@ -38,6 +38,18 @@ Read `skills/browser-session/SKILL.md` and `skills/login-state-detection/SKILL.m
 6. For each flow, define expected outcomes before execution. Capture state before and after consequential actions.
 7. Avoid exhaustive combinatorial exploration. Prioritize by business criticality, reachability, risk, and observed complexity. Maintain a queue of untested pages and stop only when scope is covered or a documented limit is reached.
 
+## Result-integrity checks
+A 200 response and a rendered list do not prove a correct result. For key queries and summary figures:
+- **Filters:** compare the request parameters, the returned rows, the returned total, and the displayed rows. Check every row against the condition, including nested children (for example comments under an article).
+- **Ranges:** test a single day, an adjacent day, and a day expected to be empty. Verify both the start and the end bound; an empty list with a non-zero total is a defect candidate.
+- **Filtered paging:** with one filter applied, open every page. The total must stay the same and equal the sum of rows; a total that changes per page means filtering runs after paging and later matches may be unreachable.
+- **Background jobs:** a success message must belong to the job just started. Compare the job's start/end time or ID with the click time. Also check what the UI does when a job never finishes (timeout, error, or endless waiting).
+- **Identity after state changes:** after close/reopen or a rule edit, compare the record ID in the list with the one the open page still uses. Repeat with an empty record and a populated one, because they can behave differently.
+- **Failed requests shown as data:** when a request fails, check whether the UI shows an error or a plausible default such as 0. Cross-check summary figures against detail rows on the same page.
+- **Unsubmitted input:** type a search term without submitting, then change page; the list should keep the last submitted query.
+- **Leftover internal UI:** look for debug, design-review, or placeholder controls visible to users.
+- **Version drift:** when local source is also available, do not assume the deployed build matches it. Confirm which behavior is deployed before calling a defect fixed or open.
+
 ## State-changing actions
 - Read-only actions (navigate, inspect, search, filter, open menus, screenshots) may run automatically within the authorized target origin.
 - Create/update actions require a confirmed non-production environment and permission to create or modify test data. Use clearly synthetic, run-scoped values.
@@ -71,4 +83,4 @@ When only a URL is available:
 - If the browser tool cannot expose console/network details, mark that evidence dimension unavailable rather than claiming it was checked.
 
 ## Completion
-Finish with a concise report separating PASS, FAIL, BLOCKED, and NOT RUN. Include target URL/origin, browser/session reuse confidence, login-state confidence, discovered/visited page counts, risky actions skipped or approved, evidence links, limitations, and recommended next tests.
+Complete the root Skill's "Run closeout" step first. Then finish with a concise report separating PASS, FAIL, BLOCKED, and NOT RUN. Include target URL/origin, browser/session reuse confidence, login-state confidence, discovered/visited page counts, risky actions skipped or approved, evidence links, limitations, and recommended next tests.

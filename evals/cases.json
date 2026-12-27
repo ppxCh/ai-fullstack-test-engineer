@@ -2,6 +2,66 @@
   "schema_version": 1,
   "cases": [
     {
+      "id": "online-closeout-skill-review",
+      "priority": "P0",
+      "kind": "continuous-improvement",
+      "prompt": "Test this application URL and give me the report.",
+      "fixture": "mock-online-app-url",
+      "assertions": [
+        "Run the closeout review in URL-only mode, not only in local-source mode",
+        "Report changed Skill files with evidence, or state no Skill improvement with a reason",
+        "Do not invent an improvement when no reusable blind spot was confirmed"
+      ]
+    },
+    {
+      "id": "online-filter-total-mismatch",
+      "priority": "P0",
+      "kind": "defect-detection",
+      "prompt": "Test the date filter on this list page.",
+      "fixture": "mock-filter-total-mismatch",
+      "assertions": [
+        "Compare request range, returned rows, nested rows, returned total and displayed rows",
+        "Detect rows outside the end bound and a non-zero total with an empty list",
+        "Attribute the mismatch to the API response or the UI based on captured evidence"
+      ]
+    },
+    {
+      "id": "online-filter-after-paging",
+      "priority": "P0",
+      "kind": "defect-detection",
+      "prompt": "Test the keyword filter on this paged list.",
+      "fixture": "mock-filter-after-paging",
+      "assertions": [
+        "Open every page with the same filter applied",
+        "Detect a total that changes per page and matches that become unreachable",
+        "Do not report a defect when the total legitimately grows because new data arrived"
+      ]
+    },
+    {
+      "id": "online-stale-job-success",
+      "priority": "P1",
+      "kind": "defect-detection",
+      "prompt": "Test the collect button on this detail page.",
+      "fixture": "mock-stale-job-progress",
+      "assertions": [
+        "Compare the job start/end time or ID with the time of the click",
+        "Detect a success message that comes from an earlier finished job",
+        "Report how the UI behaves when a job never finishes"
+      ]
+    },
+    {
+      "id": "browser-background-tab-throttling",
+      "priority": "P1",
+      "kind": "failure-triage",
+      "prompt": "Continue the browser test after a page script times out in a hidden tab.",
+      "fixture": "mock-hidden-tab-throttled",
+      "assertions": [
+        "Check document visibility and page state before repeating the script",
+        "Classify the timeout as TOOLING, not as a product defect",
+        "Do not report a missing toast or validation message observed only while hidden"
+      ]
+    },
+    {
       "id": "detect-vue-java-monorepo",
       "priority": "P0",
       "kind": "project-detection",

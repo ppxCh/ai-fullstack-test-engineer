@@ -67,8 +67,10 @@ The repository is a knowledge base, not a prompt to load in full. Load only what
    - Cross-layer: frontend/API compatibility, auth propagation, data consistency, failure recovery. Distinguish mocks from live integration.
 7. **Expand**: inspect uncovered paths; derive negative/boundary/state-transition/role-matrix/duplicate/replay/malformed-input/dependency-outage cases. Use safe synthetic data in isolated environments.
 8. **Triage**: read skills/failure-triage/SKILL.md for failures. Classify product defect, test defect, flaky, environment, dependency, tooling, or inconclusive. Preserve first-failure evidence and use bounded retries.
-9. **Improve QA Skills**: for a confirmed important reusable blind spot, follow skills/continuous-improvement/SKILL.md. Update the narrowest relevant Skill only.
-10. **Regression/report**: rerun affected checks and relevant regressions after authorized changes. Follow skills/test-report/SKILL.md.
+9. **Regression/report**: rerun affected checks and relevant regressions after authorized changes. Follow skills/test-report/SKILL.md.
+
+## Run closeout (mandatory for every entry mode, including URL-only)
+Before the final report, review the run for reusable blind spots: defects found only by chance, tool behavior that nearly caused a false result, and checks no Skill prompted. For each confirmed one, follow skills/continuous-improvement/SKILL.md and update the narrowest relevant Skill only. In the report, state either the files changed and the evidence, or "no Skill improvement" with a one-line reason. Never omit this item silently.
 
 ## Execution adapter routing (load only when relevant)
 - BrowserMCP available or browser task requested: read adapters/browser/browsermcp.md and discover actual connected MCP action names/schemas before invoking any action. Never invent tool names or arguments.
