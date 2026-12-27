@@ -5,6 +5,16 @@ description: Inspect a repository and classify Vue 3 apps, Java services, busine
 
 # Project Detection
 
+## Target classification before repository inspection
+The user's input may be an application URL, Git repository URL, local filesystem path, file:// URL, or a combination. Do not hardcode one entry mode.
+- Application URL (http/https intended for browser use): route to online-testing; source inspection is unavailable unless source is separately provided.
+- Git remote URL: identify it as a source repository. Use an authorized GitHub/Git connector or an existing local checkout. Do not navigate it as though it were the deployed product UI.
+- Local path/workspace folder: verify that the path exists and is readable using available filesystem tools before inspecting it. If inaccessible, ask the user to open/add the folder to the workspace or provide an authorized repository link.
+- file:// URL: resolve only if the current tools explicitly support local file access; otherwise request a normal workspace path.
+- App URL plus source path: correlate the source inventory with the deployed app, but label static analysis and live browser execution separately.
+- If uncertain, ask one focused clarification. Never guess a path, clone/pull code, or change repository state without authorization.
+
+
 Do not stop after identifying the framework. Build an actionable inventory that enables real test execution.
 
 ## Inspect
