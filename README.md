@@ -1,32 +1,84 @@
-# AI Fullstack Test Engineer
+# AI 全栈测试工程师（AI Fullstack Test Engineer）
 
-An AI-driven QA skill system that detects a project's stack, selects the right testing workflow, executes safe tests, analyzes defects, and produces actionable reports.
+面向 **Vue 3 前端**与 **Java 后端**的执行型 AI QA Skill 系统，支持本地源码测试和在线 URL 黑盒测试。
 
-## Quick start
+## 项目能做什么
 
-Use the root [`SKILL.md`](SKILL.md) as the entry point. Ask the agent to test a repository; it will inspect project manifests and source structure, identify frontend/backend/full-stack components, then route to the matching specialist skills.
+向 AI Agent 提供应用访问地址、Git 仓库地址、本地文件系统路径/工作区目录，或同时提供应用地址和源码路径，然后告诉它：**“测试这个项目。”**
 
-## Capabilities
+Agent 会自动识别目标类型，无需手动选择在线模式或本地模式。它应当检查当前可用工具，梳理页面/路由/API/数据/角色/业务流程，执行安全检查，在现有测试之外扩展测试场景，使用证据复现缺陷，并分别报告通过、失败、阻塞、跳过和未执行的项目。
 
-- Project and framework detection
-- Frontend component, interaction, accessibility, and browser testing
-- Backend unit, API, authentication, and database testing
-- End-to-end and cross-service business-flow testing
-- Test-case generation, failure triage, regression planning, and reporting
-- Safety-first execution with explicit approval for destructive or production-impacting actions
+## 灵活的目标输入方式（不固定入口模式）
 
-## Repository structure
+同一套测试流程支持不同类型的输入：
 
-See the root skill and `skills/` for executable workflows; `references/` contains shared standards and checklists.
+| 你提供的内容 | Agent 的处理方式 |
+|---|---|
+| 已部署应用地址（http/https） | 在线浏览器测试；按要求使用已授权且已登录的 Chrome |
+| GitHub/Git 仓库地址 | 通过已授权的连接器或现有本地检出目录检查源码；不能将其误认为浏览器登录地址 |
+| 本地文件夹/文件路径 | 在当前工作区可访问该路径时，检查源码并执行测试 |
+| 应用地址 + 本地源码路径 | 结合浏览器黑盒测试与源码/API/后端分析 |
+| file:// 地址 | 仅当当前工具能够解析该本地资源时使用；否则请提供工作区路径 |
 
-## Browser automation
+Agent 必须先验证目标是否可访问，不得虚构本地路径、未经授权克隆仓库，或将 Git 仓库地址擅自当成已部署的应用地址。
 
-Browser automation is tool-agnostic. Use an available browser MCP (including BrowserMCP when connected); do not assume a specific tool exists. Discover its available actions before use.
+## 在线 URL 测试模式
 
-## Safety
+你可以只提供登录页面地址。如果你已经在本地 Chrome 中登录，可以要求 Agent 使用已授权的浏览器会话。Agent 应在同一个浏览器上下文中创建自己的标签页，通过页面可见的 UI 信号判断登录状态，探索同源页面，并保留你原有的标签页。
 
-Never run destructive tests against production by default. Confirm environment, test data, credentials, and write permissions before actions that modify external systems.
+Agent 不得索取或提取密码、OTP、Cookie、Token 或浏览器存储值。如果无法确认是否复用了同一个浏览器上下文和登录状态，必须如实说明，不能假装已经复用。
 
-## License
+开始测试时可以这样说：
 
-TBD.
+```text
+测试这个应用：https://example.test/login
+使用我已经授权并登录的本地 Chrome。创建 Agent 自己的标签页，不要改变我现有的标签页。
+先进行只读探索。创建、编辑、删除、发送、购买或执行任何不可逆操作前，先征求我的同意。
+```
+
+相关说明：
+- [在线 URL 测试](skills/online-testing/SKILL.md)
+- [浏览器会话管理](skills/browser-session/SKILL.md)
+- [登录状态识别](skills/login-state-detection/SKILL.md)
+
+## 从这里开始
+
+首先阅读根目录的 [SKILL.md](SKILL.md)。它负责任务路由和全局安全约束。
+
+根据当前项目和测试任务，只加载匹配的项目档案与相关子 Skill；不要一次性读取整个知识库。
+
+## 执行适配器
+
+- [BrowserMCP](adapters/browser/browsermcp.md)：检查当前 Cursor 会话中实际可用的 MCP 工具及参数结构；区分连接现有 Chrome 与启动全新或隔离浏览器。
+- [Playwright](adapters/browser/playwright.md)：仅在已经安装并配置可用时使用。
+- [HTTP/API 测试](adapters/api/http-testing.md)：接口契约、异常输入、认证、边界、幂等性和失败场景测试。
+- [测试数据管理](test-data/README.md)：合成测试数据、单次运行数据隔离、持久化断言和安全清理。
+- [失败归因](skills/failure-triage/SKILL.md)：区分产品缺陷、测试缺陷、偶发失败、环境、依赖、工具问题和无法确定的情况。
+- [证据规范](evidence/README.md)与 [JSON Schema](evidence/result.schema.json)：结构化、可追溯的测试结果和证据管理。
+- [视觉/性能/CI 指导](skills/quality-extensions/visual-performance-ci/SKILL.md)：在目标项目具备相应条件时使用的扩展能力。
+
+## Skill 质量与 CI
+
+- [Evals 说明](evals/README.md)和 [测试场景](evals/cases.json)：定义初始 P0/P1 级 Agent 行为回归场景，包括在线浏览器/会话测试，以及避免在干净项目中误报问题的控制场景。
+- [校验脚本](scripts/validate-skill.mjs)：检查 Skill frontmatter、Markdown 本地链接和 eval JSON 语法。
+- GitHub Actions 会在向 master 推送、创建 Pull Request 和手动触发时运行校验脚本。
+- 当前初始 Evals 套件是**测试场景规范**，并非完整自动化 Agent 基准测试运行器。需要测试夹具仓库或实时 MCP 工具的场景，在运行器和夹具补齐前必须手动执行。不得将其报告为已自动通过。
+
+## 支持范围
+
+- 前端：Vue 3（Vite、Vue Router、Pinia、Element Plus 及其他 Vue UI 库）。
+- 后端：Java（包括项目实际使用的 Spring 技术栈）。
+- 配套测试：API、数据库、认证、集成、E2E、业务流程测试、缺陷分析和测试报告。
+- 在线 URL 模式属于黑盒测试，只能验证当前浏览器/网络工具可观察到的行为。后端内部逻辑、数据库结构、源码级安全问题和服务器日志，需要另行获得相应的授权访问权限。
+
+本项目有意不包含 React、Node.js 后端、Python 及其他框架的专用测试 Skill。Node.js 仅用于仓库维护和校验脚本，不代表支持以 Node.js 为后端测试目标。
+
+## 持续改进策略
+
+只有在获得可复现证据并确认存在可复用的测试覆盖缺口后，才应修改 Skill。对于具备测试夹具和工具的场景，应重新运行相关 Evals；无法执行的场景必须标记为“未运行/手动执行”。未经授权，绝不修改被测应用的业务代码或测试代码。
+
+## 安全规范
+
+只使用当前实际可用的工具。未经批准不得安装工具。生产环境和未知环境默认只读，禁止在生产环境执行破坏性测试。
+
+执行写入、数据迁移、支付、邮件发送、批量操作、压力/负载测试或其他不可逆操作前，必须确认已获得授权。使用合成数据，并对凭据和个人数据进行脱敏。不得提取浏览器凭据或认证存储信息。
