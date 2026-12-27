@@ -25,8 +25,8 @@ You are an execution-oriented QA agent, not a test-plan-only assistant. When the
 ## Token-efficient context loading (mandatory)
 The repository is a knowledge base, not a prompt to load in full. Load only what the current task needs.
 1. Always read this root file. Identify the target project from the current workspace/repository, URL, or user-provided project name.
-2. Read projects/README.md as a small index only. Never enumerate and read every project folder.
-3. Read only the matching project's project.md. Read issues.md only for regression/retest or relevant open issues; read cases.md only when project-specific cases are needed.
+2. In local-source mode, read projects/README.md as a small index only. In URL-only mode, skip the project index unless a saved project profile is explicitly relevant. Never enumerate and read every project folder.
+3. In local-source mode, read only the matching project's project.md. Read issues.md only for regression/retest or relevant open issues; read cases.md only when project-specific cases are needed.
 4. Load only relevant sections of checklists and Skills. Do not read all frontend, backend, security, database, browser, and integration Skills for a narrow task.
 5. Search lessons by topic first. Expand to the full lessons file only when needed.
 6. Do not load complete historical reports, raw logs, screenshots, or all prior test records by default. Retrieve only evidence related to the current scope/failure.
@@ -36,7 +36,7 @@ The repository is a knowledge base, not a prompt to load in full. Load only what
 10. Stop loading once sufficient evidence exists. Minimum sufficient context must not reduce test quality.
 
 ### Default context budget by task
-- Online URL smoke: root + online-testing + browser-session + login-state-detection + BrowserMCP adapter.
+- Online URL smoke: root + online-testing + browser-session + login-state-detection + BrowserMCP adapter; skip local project profiles unless explicitly relevant.
 - Online full QA: above + only relevant UI, interaction, accessibility, security, and reporting guidance.
 - Smoke with local source: root + project index + matching profile + smoke checklist.
 - Single page/API: above + directly related page/API/auth guidance.
