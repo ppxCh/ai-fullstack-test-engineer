@@ -10,13 +10,23 @@ Inspect tools actually available: repository/filesystem, terminal, browser autom
 
 ## Execution order
 1. Read project instructions/scripts and check working tree; avoid overwriting user changes.
-2. Confirm environment. Prefer local/test/staging with isolated data; production is read-only unless explicitly authorized.
+2. Confirm environment. Prefer local/test/staging with isolated data; production and unknown environments are read-only by default.
 3. Check prerequisites and service readiness.
 4. Run existing fast checks, then unit/component, API/integration, browser/E2E, and targeted resilience checks.
 5. Use existing package manager, lockfile, Maven/Gradle wrapper, profiles, and conventions.
 6. Capture command/action, exit code/result, duration, test counts, evidence references, and redacted logs/request metadata.
 7. Preserve first failure; use failure-triage guidance and bounded retries to distinguish product, test, tooling, environment, dependency, and flaky failures.
 8. After an authorized fix, rerun the failing check and adjacent regressions.
+
+## Online URL mode
+When the target is a URL and source is not available:
+1. Follow skills/online-testing/SKILL.md. Do not run source-code or backend/database claims.
+2. Connect to the already-authorized local browser only when requested. Verify whether the integration attaches to the existing Chrome context; do not assume a new browser has the same login.
+3. Create and track an agent-owned tab in the same context where supported. Preserve all user tabs.
+4. Determine login state from visible UI evidence. If the user must log in, pause and let them do so manually; never request credentials or bypass MFA/CAPTCHA/SSO.
+5. Build a same-origin page/flow inventory. Test read-only paths first. Require environment confirmation and scoped authorization before data mutations; require explicit approval for destructive or external side effects.
+6. Report discovered/visited/blocked pages and tested flows with explicit denominators. Do not treat page visits as functional coverage.
+7. Close only agent-created tabs at the end when ownership and close capability are certain. Never clear site data or log out.
 
 ## Vue 3 execution checklist
 - lint, typecheck, production build;
