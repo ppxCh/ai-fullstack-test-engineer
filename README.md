@@ -1,32 +1,24 @@
 # AI Fullstack Test Engineer
 
-An AI-driven QA skill system that detects a project's stack, selects the right testing workflow, executes safe tests, analyzes defects, and produces actionable reports.
+A focused QA skill system for **Vue 3 frontends** and **Java backends**.
 
-## Quick start
+## What it does
+- Detect Vue 3 and Java projects/modules.
+- Test Vue components, Composition API, routing, Pinia, forms, UI interactions, and browser behavior.
+- Test Java business logic, controllers, services, repositories, APIs, authentication, and database integration.
+- Generate test cases, validate cross-layer business flows, analyze defects, and produce QA reports.
+- Execute safely using the repository's existing test tools and available browser automation.
 
-Use the root [`SKILL.md`](SKILL.md) as the entry point. Ask the agent to test a repository; it will inspect project manifests and source structure, identify frontend/backend/full-stack components, then route to the matching specialist skills.
+## Start here
+Use the root [SKILL.md](SKILL.md) as the entry point. Ask the agent to test a project; it detects whether the repository contains Vue 3, Java, or both, then selects the matching workflow.
 
-## Capabilities
+## Scope
+Currently supported:
+- Frontend: Vue 3 (including Vite, Vue Router, Pinia, and UI libraries such as Element Plus).
+- Backend: Java (including Spring-based applications where present).
+- Supporting: API, database, auth, integration, E2E, test-case generation, defect analysis, and reporting.
 
-- Project and framework detection
-- Frontend component, interaction, accessibility, and browser testing
-- Backend unit, API, authentication, and database testing
-- End-to-end and cross-service business-flow testing
-- Test-case generation, failure triage, regression planning, and reporting
-- Safety-first execution with explicit approval for destructive or production-impacting actions
-
-## Repository structure
-
-See the root skill and `skills/` for executable workflows; `references/` contains shared standards and checklists.
-
-## Browser automation
-
-Browser automation is tool-agnostic. Use an available browser MCP (including BrowserMCP when connected); do not assume a specific tool exists. Discover its available actions before use.
+React, Node.js backend, Python, and other framework-specific test skills are intentionally excluded for now.
 
 ## Safety
-
-Never run destructive tests against production by default. Confirm environment, test data, credentials, and write permissions before actions that modify external systems.
-
-## License
-
-TBD.
+Do not run destructive tests against production. Confirm target environment and authorization before changing data or triggering external side effects. Never expose credentials or sensitive test data.
