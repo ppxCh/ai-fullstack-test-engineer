@@ -3,7 +3,20 @@
 An execution-oriented QA Skill system for **Vue 3 frontends** and **Java backends**. Supports both local-source testing and online URL black-box testing.
 
 ## What it does
-Give an AI Agent a local project path or an application URL and say **"Test this project."** The agent should discover the available tools, map pages/routes/APIs/data/roles/business flows, run safe checks, expand beyond existing tests, reproduce defects with evidence, and report passed/failed/blocked/skipped/not-run separately.
+Give an AI Agent an application URL, Git repository URL, local filesystem path/workspace folder, or both an application URL and source path, then say **"Test this project."** The agent automatically classifies the target; you do not need to choose online or local mode. The agent should discover the available tools, map pages/routes/APIs/data/roles/business flows, run safe checks, expand beyond existing tests, reproduce defects with evidence, and report passed/failed/blocked/skipped/not-run separately.
+
+## Flexible target input (no fixed entry mode)
+The same request can start from different kinds of targets:
+
+| What you provide | How the agent treats it |
+|---|---|
+| Deployed app URL (http/https) | Online browser testing; use the authorized logged-in Chrome when requested |
+| GitHub/Git repository URL | Source repository inspection through an authorized connector or existing checkout; not a browser login URL |
+| Local folder/file path | Local source inspection and executable tests, if the path is accessible in the active workspace |
+| App URL + local source path | Combine black-box browser testing with source/API/backend analysis |
+| file:// URL | Local resource only when the active tools can resolve it; otherwise request a workspace path |
+
+The agent must verify target access and never invent local paths, clone repositories without authorization, or silently treat a repository URL as a deployed application.
 
 ## Online URL mode
 You can provide only the login URL. If you have already signed in to your local Chrome, ask the agent to use that authorized browser session. The agent should create its own tab in the same browser context, verify login state from visible UI signals, explore same-origin pages, and preserve your existing tabs. It must not ask for or extract passwords, OTPs, cookies, tokens, or browser storage values. If same-context reuse cannot be verified, it must say so rather than pretending the session was reused.
