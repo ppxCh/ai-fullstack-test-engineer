@@ -1,24 +1,22 @@
 ---
 name: frontend-testing
-description: Plan and run frontend QA across framework components, routing, rendering, accessibility, responsive behavior, and browser interactions.
+description: Run focused frontend QA for Vue 3 applications, including components, routing, state, UI interactions, accessibility, and browser behavior.
 ---
 
-# Frontend Testing
+# Vue 3 Frontend Testing
 
-## Reconnaissance
-Identify app entry points, routes, layouts, state management, API clients, component libraries, styling system, build scripts, and existing tests. Determine whether the app is client-rendered, server-rendered, or hybrid.
+This frontend skill currently targets Vue 3 only. Begin with `skills/frontend/vue-testing/SKILL.md`.
+
+## Inspect
+Identify Vue version, Vite/build system, TypeScript/JavaScript, Vue Router, Pinia, component libraries, API clients, styles, and existing tests.
 
 ## Test layers
-- Static: lint, typecheck, build, dependency and configuration checks.
-- Unit/component: rendering, props, state, computed values, events, composables/hooks, error states.
-- Integration: router, stores, API clients, forms, component interactions.
-- Browser/E2E: navigation, user workflows, responsive layout, accessibility, console/network errors.
+- Static: lint, typecheck, build.
+- Unit/component: rendering, props, emits, slots, composables, state, lifecycle.
+- Integration: router, stores, forms, API clients, UI library components.
+- Browser/E2E: navigation, user workflows, responsive layout, accessibility, console and network errors.
 
 ## Coverage
-Include loading, empty, success, validation, permission-denied, network-failure, and unexpected-error states. Verify keyboard operation, labels, focus order, semantic structure, and responsive overflow where applicable.
+Check loading, empty, success, validation, permission-denied, network-failure, and unexpected-error states. Verify keyboard operation, labels, focus, semantics, and responsive overflow where relevant.
 
-## Execution
-Use the existing framework and scripts first. Isolate network dependencies with mocks where appropriate. Browser tests must use a discovered, connected browser automation capability; do not assume a tool is installed. Record viewport, browser, route, and reproducible steps.
-
-## Exit criteria
-Report tested routes/components, commands, outcomes, known gaps, screenshots/log references, and defects. Never equate a successful build with functional correctness.
+Prefer existing project tooling. Do not add dependencies or modify application code without approval. Browser automation is conditional on a connected tool actually being available.
