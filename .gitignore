@@ -1,0 +1,15 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+target/
+build/
