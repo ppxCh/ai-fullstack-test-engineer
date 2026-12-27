@@ -1,40 +1,54 @@
 ---
 name: project-detection
-description: Inspect a repository and classify its languages, frameworks, apps, services, test tooling, and execution requirements before QA routing.
+description: Inspect a repository and classify Vue 3 apps, Java services, business flows, test tooling, and execution prerequisites before autonomous QA.
 ---
 
 # Project Detection
 
+Do not stop after identifying the framework. Build an actionable inventory that enables real test execution.
+
 ## Inspect
-1. List top-level files and directories; identify monorepo workspaces.
-2. Read manifests and lockfiles: package.json, pnpm-workspace.yaml, yarn.lock, package-lock.json, pyproject.toml, requirements files, pom.xml, build.gradle, go.mod, Cargo.toml, composer.json, Gemfile, and equivalents.
-3. Inspect source layout, framework config, routes, server entry points, Docker files, CI workflows, and test configs.
-4. Read README and environment examples. Never expose secret values or dump .env contents.
-5. Locate existing tests and scripts before recommending new tooling.
+1. List top-level files and directories; identify monorepo workspaces and module boundaries.
+2. Read manifests and lockfiles relevant to supported stacks: package.json, pnpm-workspace.yaml, yarn.lock, package-lock.json, pom.xml, Gradle files and wrappers.
+3. Inspect Vue app entry points, router definitions, views/pages, components, stores, composables, API clients, permission directives, and test configs.
+4. Inspect Java modules, controllers, services, repositories, entities/DTOs, validation, security config, migrations, message consumers/producers, and test configs.
+5. Read README, CI workflows, Docker/compose, environment examples, scripts, OpenAPI/Swagger specs, and database schema/migrations. Never reveal secret values or dump .env contents.
+6. Locate existing tests and scripts before recommending tooling. Identify test data setup, fixtures, mocks, profiles, and teardown.
+7. Identify external dependencies (database, cache, queues, object storage, third-party APIs) and determine whether safe local/test substitutes exist.
 
 ## Signals
-- Vue: vue dependency, vite.config, .vue files, vue-router, pinia.
-- React: react dependency, JSX/TSX, next.config, vite config, react-router.
-- Angular: @angular packages, angular.json.
-- Node backend: express, fastify, nestjs, koa, server entry points.
-- Java: pom.xml or Gradle files; identify Spring, Quarkus, Micronaut, etc.
-- Python: pyproject/requirements; identify Django, Flask, FastAPI, pytest.
-- API: OpenAPI/Swagger, GraphQL schema, route/controller definitions.
+- Vue 3: vue dependency and version, .vue files, Vite config, Vue Router, Pinia, Element Plus or other UI library.
+- Java: pom.xml or Gradle files; identify JDK, Spring or other Java framework, module layout, persistence and security.
+- API: OpenAPI/Swagger, controller mappings, route definitions, request/response DTOs.
 - Database: migration directories, ORM config, schema definitions, docker compose services.
-- Mobile/desktop/other: classify separately; do not pretend web-browser coverage is sufficient.
+- Do not route unsupported frameworks to Vue or Java skills. Classify them as out of scope and state the limitation.
+
+## Build an inventory
+For each app/service, record:
+- root path, language/framework/version, build tool and package manager;
+- startup, lint, typecheck, build, unit, integration, and E2E commands;
+- routes/pages, API/controller groups, important components/services;
+- data entities and state transitions;
+- auth roles/permissions and sensitive operations;
+- critical business flows and cross-layer dependencies;
+- test fixtures, mocks, environment variables by name only (never values);
+- external services and safe test substitutes;
+- available execution tools and missing prerequisites.
 
 ## Output schema
 Return:
 - project_type: frontend | backend | fullstack | monorepo | other
-- languages and versions when observable
+- supported_modules: Vue 3 and/or Java modules with paths
+- out_of_scope_modules: other stacks, if any
 - frameworks and versions when observable
-- apps/services and their root paths
-- package manager and install state
-- existing test frameworks and scripts
-- runtime dependencies (database, cache, queues, external services)
-- startup and test commands, with confidence level
-- environment risks and missing prerequisites
-- specialist skills selected and reason
+- apps/services and critical routes/API groups
+- package/build manager and install state
+- existing test frameworks and exact scripts/commands
+- runtime dependencies and environment readiness
+- auth roles and critical business flows
+- startup/test commands with confidence and evidence
+- risks, missing prerequisites, and blocked areas
+- specialist skills selected and why
 
-## Confidence
-Mark each finding high/medium/low. A filename alone is weak evidence; corroborate with dependencies and source files. If a monorepo has multiple stacks, route per package rather than assigning one stack to the whole repository.
+## Confidence and completeness
+A filename alone is weak evidence; corroborate with dependencies and source files. For monorepos, classify each module separately. Do not infer that a command works until it has been executed. If a route, endpoint, or business flow cannot be discovered, state the inventory limitation rather than claiming complete coverage.
