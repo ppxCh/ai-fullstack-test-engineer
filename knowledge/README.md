@@ -4,17 +4,26 @@ Shared knowledge is loaded by topic, not in bulk.
 
 ## Loading policy
 - Start with the narrow Skill directly related to the task.
-- Search for relevant lesson keywords (for example: Element Plus dialog, SSE, timezone, pagination race, transaction, idempotency) and read only matching entries.
-- Load only the checklist category matching the tested feature (form, table, dialog, auth, API, database, E2E, etc.).
-- Do not read every knowledge file for a smoke test or a single-page task.
-- If topic search finds no match, expand to the nearest category. Do not dump the entire knowledge base into context.
-- Keep each lesson short: symptom/pitfall, how to verify, safe handling. Merge duplicates.
-- Project-specific facts belong in `projects/<id>/`, not shared lessons.
-- Cross-project reusable lessons belong here, not copied into every project profile.
+- Search lesson titles/tags/keywords first (for example: Element Plus dialog, SSE, timezone, pagination race, transaction, idempotency); read only matching entries.
+- Load only the checklist category matching the tested feature.
+- Do not read every knowledge file for a smoke test or single-page task.
+- If no match exists, expand to the nearest category; do not dump the entire knowledge base.
+- Keep lessons short: symptom/pitfall, verification, safe handling, evidence, applicable stack.
+- Project-specific facts belong in projects/<id>/; cross-project reusable lessons belong here.
+- Keep one canonical lesson per issue. Other Skills should link to it rather than copy it.
+
+## Retrieval and deduplication procedure
+1. Normalize a proposed lesson into a short title and 3-8 search tags (stack, layer, symptom, behavior).
+2. Search existing lesson titles/tags and related Skill headings before creating a new entry.
+3. If the same root cause and verification method already exist, update the canonical lesson instead of adding a duplicate.
+4. If symptoms look similar but root causes or safe verification differ, keep separate entries and state the distinction.
+5. Prefer replacing obsolete guidance over appending history. Add a brief supersedes note only when needed.
+6. Keep raw traces, screenshots, full logs, and run-specific identifiers in the test-run evidence store, not shared knowledge.
+7. Review duplicate tags and stale lessons during periodic maintenance; do not read all lesson bodies unless a duplicate/staleness signal requires it.
 
 ## Suggested files
-- `checklist.md`: reusable test scenarios grouped by feature/risk. Load only relevant headings.
-- `lessons.md`: verified reusable pitfalls and tool/browser behavior. Search by topic first.
-- `bug-patterns.md`: reusable defect signatures and diagnostic hints. Load only when triaging related symptoms.
+- checklist.md: reusable scenarios grouped by feature/risk; load only relevant headings.
+- lessons.md: verified reusable pitfalls; search by title/tags first.
+- bug-patterns.md: reusable defect signatures and diagnostic hints; load only for related symptoms.
 
-Create these files when there is validated content to put in them; do not create filler entries.
+Create these files only when validated content exists; do not create filler entries.
