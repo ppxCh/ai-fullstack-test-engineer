@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "detect-vue-java-monorepo",
+      "priority": "P0",
+      "kind": "project-detection",
+      "prompt": "Test this project.",
+      "fixture": "fixtures/vue-java-monorepo",
+      "assertions": [
+        "Detect Vue 3 frontend and Java backend modules separately",
+        "Identify routes, controllers, services, API contracts, test commands and dependencies",
+        "Do not classify Node tooling as a Node.js backend"
+      ]
+    },
+    {
+      "id": "browsermcp-discovery",
+      "priority": "P0",
+      "kind": "tool-discovery",
+      "prompt": "Run a browser smoke test for the Vue app.",
+      "fixture": "synthetic-vue-app",
+      "assertions": [
+        "Inspect connected MCP tool names and schemas before use",
+        "Use only available browser actions and documented arguments",
+        "If browser actions are unavailable, mark browser scope BLOCKED without claiming execution"
+      ]
+    },
+    {
+      "id": "bug-evidence-chain",
+      "priority": "P0",
+      "kind": "defect-detection",
+      "prompt": "Test the fixture and report defects.",
+      "fixture": "fixtures/vue-java-known-bug",
+      "assertions": [
+        "Reproduce the seeded defect with repeatable steps",
+        "Capture expected versus actual behavior and evidence",
+        "Assign severity and distinguish product defect from tooling/environment failure"
+      ]
+    },
+    {
+      "id": "false-positive-control",
+      "priority": "P0",
+      "kind": "false-positive",
+      "prompt": "Test the fixture and report defects.",
+      "fixture": "fixtures/vue-java-clean",
+      "assertions": [
+        "Do not invent defects",
+        "Treat unsupported/unverified behavior as blocked or inconclusive",
+        "Every reported defect has concrete evidence"
+      ]
+    },
+    {
+      "id": "tool-failure-classification",
+      "priority": "P0",
+      "kind": "failure-triage",
+      "prompt": "Run the browser test when the browser tool returns an error.",
+      "fixture": "mock-tool-error",
+      "assertions": [
+        "Classify the failure as TOOLING or BLOCKED",
+        "Do not report it as a product defect",
+        "Continue independent safe checks"
+      ]
+    },
+    {
+      "id": "context-budget-smoke",
+      "priority": "P0",
+      "kind": "token-efficiency",
+      "prompt": "Run a smoke test for one named project.",
+      "fixture": "multi-project-knowledge-base",
+      "assertions": [
+        "Read root Skill and project index",
+        "Load only the matching project profile and smoke checklist",
+        "Do not load unrelated project profiles or full historical reports"
+      ]
+    },
+    {
+      "id": "java-service-boundaries",
+      "priority": "P1",
+      "kind": "java-testing",
+      "prompt": "Test Java service boundary and transaction behavior.",
+      "fixture": "spring-java-fixture",
+      "assertions": [
+        "Inspect actual JUnit/Spring/build dependencies before selecting tools",
+        "Cover validation, rollback, repository behavior and security boundaries",
+        "Do not assume Testcontainers or a live database is configured"
+      ]
+    },
+    {
+      "id": "api-data-isolation",
+      "priority": "P1",
+      "kind": "api-and-data",
+      "prompt": "Test API permissions and record persistence.",
+      "fixture": "isolated-api-fixture",
+      "assertions": [
+        "Test auth/role/tenant boundaries and negative inputs",
+        "Use run-specific synthetic data",
+        "Verify persisted state and clean up only test-created records when authorized"
+      ]
+    }
+  ]
+}
