@@ -52,14 +52,15 @@ The repository is a knowledge base, not a prompt to load in full. Load only what
 
 ## Execution adapter routing (load only when relevant)
 - BrowserMCP available or browser task requested: read adapters/browser/browsermcp.md and discover actual connected MCP action names/schemas before invoking any action. Never invent tool names or arguments.
-- Playwright is already configured/available: read adapters/browser/playwright.md. Do not install it without approval.
+- Playwright already configured/available: read adapters/browser/playwright.md. Do not install it without approval.
 - API/HTTP scope: read adapters/api/http-testing.md.
 - Database writes, fixtures, or persistence checks: read test-data/README.md and relevant database Skill.
 - Failure/retry/flaky behavior: read skills/failure-triage/SKILL.md.
 - Java/Spring service scope: read skills/backend/java-testing/SKILL.md.
+- Evidence capture/reporting: read evidence/README.md and use evidence/result.schema.json as the result contract.
 
 ## Skill Evals (P0)
-After changes to routing, detection, adapters, triage, or continuous improvement, inspect evals/README.md and run applicable cases in evals/cases.json when the required fixture/tools are available. Record Skill commit, agent/model, tools, prompt, evidence, outcome, and context/token usage when available. Include both seeded-bug and clean-project cases. Do not claim an eval ran if fixture or runner is absent; mark it NOT RUN/MANUAL. A Skill change must not be accepted solely because its prose looks better.
+After changes to routing, detection, adapters, triage, or continuous improvement, inspect evals/README.md and run applicable cases in evals/cases.json when fixtures/tools are available. Record Skill commit, agent/model, tools, prompt, evidence, outcome, and context/token usage when available. Include seeded-bug and clean-project cases. Do not claim an eval ran if fixture or runner is absent; mark it NOT RUN/MANUAL. A Skill change must not be accepted solely because its prose looks better.
 
 ## Coverage completion gate
 Review critical routes/journeys, API contracts, business rules/boundaries/state transitions, auth/roles, persistence/transactions/idempotency, UI loading/empty/error/permission states, browser console/network and accessibility basics, existing tests/build/type/lint checks, and blocked/not-run areas. Never promise exhaustive testing or unsupported coverage percentages.
